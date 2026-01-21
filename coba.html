@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uang - Portofolio Profesional</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #5B23FF; /* Biru Request */
+            --dark-color: #362F4F;    /* Hitam/Ungu Gelap Request */
+            --light-bg: #f4f6f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 70px; /* Offset for fixed navbar */
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--dark-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+            letter-spacing: 1px;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #4a3b75 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            margin-top: -20px;
+        }
+
+        /* Titles */
+        .section-title {
+            color: var(--dark-color);
+            font-weight: 800;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.8rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 5px;
+            background-color: var(--primary-color);
+            margin-top: 8px;
+            border-radius: 5px;
+        }
+
+        /* Cards */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            background: white;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(91, 35, 255, 0.15);
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #4615e6;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .btn-delete {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #dc3545;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+        
+        .btn-delete:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Media Areas */
+        .media-container {
+            height: 220px;
+            background-color: #e9ecef;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .media-container img, .media-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .card-custom:hover .media-container img {
+            transform: scale(1.05);
+        }
+
+        /* CV Specific */
+        .cv-item {
+            border-left: 5px solid var(--primary-color);
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: rgba(255,255,255,0.7);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #aaa;
+            border: 2px dashed #ddd;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="iconify" data-icon="fluent:code-block-24-filled" style="color: var(--primary-color); vertical-align: middle; font-size: 1.5rem;"></span> 
+                Mysite
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projek</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#achievements">Prestasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificates">Sertifikat</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cv">CV</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Dokumentasi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section text-center d-flex align-items-center">
+        <div class="container anime-fade-up">
+            <div class="mb-4">
+                 <img src="https://ui-avatars.com/api/?name=Mysite+User&background=5B23FF&color=fff&size=128" class="rounded-circle shadow-lg border border-4 border-white" alt="Profile">
+            </div>
+            <h1 class="display-4 fw-bold mb-3">Halo, Saya Kevin</h1>
+            <p class="lead mb-4 w-75 mx-auto opacity-75">Selamat datang di portofolio digital saya. Di sini saya menyimpan karya, prestasi, sertifikasi, dan perjalanan karir saya.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#projects" class="btn btn-light btn-lg text-primary fw-bold px-4">Lihat Portfolio</a>
+                <a href="#cv" class="btn btn-outline-light btn-lg px-4">Lihat CV</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <h2 class="section-title mb-0">Projek Terbaru</h2>
+                <button class="btn btn-primary-custom" onclick="openModal('project')">
+                    <i class="fas fa-plus-circle me-2"></i>Tambah Projek
+                </button>
+            </div>
+            <div class="row g-4" id="project-list"></div>
+        </div>
+    </section>
+
+    <section id="achievements" class="py-5 bg-white">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <h2 class="section-title mb-0">Prestasi</h2>
+                <button class="btn btn-primary-custom" onclick="openModal('achievement')">
+                    <i class="fas fa-trophy me-2"></i>Tambah Prestasi
+                </button>
+            </div>
+            <div class="row g-4" id="achievement-list"></div>
+        </div>
+    </section>
+
+    <section id="certificates" class="py-5" style="background-color: #f0f2f5;">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <h2 class="section-title mb-0">Sertifikat</h2>
+                <button class="btn btn-primary-custom" onclick="openModal('certificate')">
+                    <i class="fas fa-certificate me-2"></i>Tambah Sertifikat
+                </button>
+            </div>
+            <div class="row g-4" id="certificate-list"></div>
+        </div>
+    </section>
+
+    <section id="cv" class="py-5 bg-white">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <h2 class="section-title mb-0">Curriculum Vitae</h2>
+                <button class="btn btn-primary-custom" onclick="openModal('cv')">
+                    <i class="fas fa-file-alt me-2"></i>Tambah CV
+                </button>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto" id="cv-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <h2 class="section-title mb-0">Dokumentasi</h2>
+                <button class="btn btn-primary-custom" onclick="openModal('gallery')">
+                    <i class="fas fa-camera me-2"></i>Tambah Foto/Video
+                </button>
+            </div>
+            <div class="row g-3" id="gallery-list"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="mb-3">
+                <span class="iconify fs-3 mx-2" data-icon="brandico:facebook"></span>
+                <span class="iconify fs-3 mx-2" data-icon="brandico:linkedin"></span>
+                <span class="iconify fs-3 mx-2" data-icon="brandico:instagram"></span>
+            </div>
+            <p class="mb-0">&copy; 2024 Mysite Portofolio. Built with <i class="fas fa-code text-primary"></i> & Bootstrap 5.</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="addModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold text-dark" id="modalTitle">Tambah Data</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="addForm">
+                        <input type="hidden" id="dataType">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Judul / Nama</label>
+                            <input type="text" class="form-control" id="inputTitle" placeholder="Contoh: Juara 1 Lomba Web" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Deskripsi</label>
+                            <textarea class="form-control" id="inputDesc" rows="3" placeholder="Jelaskan detail singkat..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3 p-3 bg-light rounded" id="mediaInputs">
+                            <label class="form-label fw-bold">Media / Lampiran</label>
+                            <select class="form-select mb-2" id="inputType" onchange="toggleMediaInput()">
+                                <option value="image">Gambar (URL)</option>
+                                <option value="video">Video (URL)</option>
+                                <option value="none">Hanya Teks/Dokumen</option>
+                            </select>
+                            <input type="text" class="form-control" id="inputUrl" placeholder="https://...">
+                            <small class="text-muted d-block mt-1" id="urlHelp">Masukkan link gambar (jpg/png) atau video.</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="saveData()">Simpan Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <script>
+        // --- DATA MANAGEMENT (LOCALSTORAGE) ---
+        
+        const initialData = {
+            projects: [
+                { id: 1, title: "Aplikasi E-Commerce", desc: "Platform jual beli online responsif.", type: 'image', url: "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?w=600&auto=format&fit=crop" }
+            ],
+            achievements: [
+                { id: 1, title: "Finalis Hackathon Nasional", desc: "Top 10 kategori Inovasi Digital.", type: 'image', url: "https://images.unsplash.com/photo-1533227297464-60f9a8fd0e7d?w=600&auto=format&fit=crop" }
+            ],
+            certificates: [
+                { id: 1, title: "Sertifikat Web Developer", desc: "Diterbitkan oleh BNSP (2023).", type: 'image', url: "https://images.unsplash.com/photo-1589330694653-4a8b243e3d48?w=600&auto=format&fit=crop" }
+            ],
+            cv: [
+                { id: 1, title: "Pendidikan: S1 Informatika", desc: "Universitas Teknologi Digital (2020 - 2024)", type: 'none' },
+                { id: 2, title: "Skill: Frontend Dev", desc: "HTML5, CSS3, JavaScript ES6, Bootstrap 5", type: 'none' }
+            ],
+            gallery: [
+                { id: 1, title: "Kegiatan Workshop", desc: "Peserta workshop UI/UX Design.", type: 'image', url: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&auto=format&fit=crop" }
+            ]
+        };
+
+        function getStore() {
+            const data = localStorage.getItem('mysite_v2_data');
+            return data ? JSON.parse(data) : initialData;
+        }
+
+        function setStore(data) {
+            localStorage.setItem('mysite_v2_data', JSON.stringify(data));
+            renderAll();
+        }
+
+        // --- RENDERING FUNCTIONS ---
+
+        function renderAll() {
+            const data = getStore();
+            renderCardSection('project-list', data.projects, 'project');
+            renderCardSection('achievement-list', data.achievements, 'achievement');
+            renderCardSection('certificate-list', data.certificates, 'certificate'); // New Render Call
+            renderCardSection('gallery-list', data.gallery, 'gallery');
+            renderCV(data.cv);
+            
+            // Re-trigger animation on update
+            anime({
+                targets: '.card-custom, .cv-item',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(50),
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // Generic function to render Projects, Achievements, Certificates, and Gallery
+        function renderCardSection(elementId, items, category) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = '';
+
+            if (items.length === 0) {
+                container.innerHTML = '<div class="col-12"><div class="empty-state">Belum ada data ditampilkan.</div></div>';
+                return;
+            }
+
+            items.forEach((item, index) => {
+                let mediaHtml = '';
+                if(item.type === 'image') {
+                    mediaHtml = `<img src="${item.url}" alt="${item.title}" loading="lazy">`;
+                } else if (item.type === 'video') {
+                    mediaHtml = `<video src="${item.url}" controls></video>`;
+                } else {
+                    // Fallback icons per category
+                    let icon = 'fa-file-alt';
+                    if(category === 'certificate') icon = 'fa-certificate';
+                    if(category === 'achievement') icon = 'fa-trophy';
+                    mediaHtml = `<div class="d-flex align-items-center justify-content-center h-100 bg-light text-secondary"><i class="fas ${icon} fa-3x opacity-50"></i></div>`;
+                }
+
+                // Grid layout tweak for gallery vs others
+                const colClass = category === 'gallery' ? 'col-6 col-md-4 col-lg-3' : 'col-md-6 col-lg-4';
+                
+                const html = `
+                <div class="${colClass}">
+                    <div class="card card-custom">
+                        <button class="btn-delete" title="Hapus" onclick="deleteData('${category}', ${index})"><i class="fas fa-trash-alt"></i></button>
+                        <div class="media-container">
+                            ${mediaHtml}
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-1">${item.title}</h6>
+                            <p class="card-text text-muted small" style="line-height:1.4;">${item.desc}</p>
+                        </div>
+                    </div>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function renderCV(items) {
+            const container = document.getElementById('cv-list');
+            container.innerHTML = '';
+            
+            if (items.length === 0) {
+                container.innerHTML = '<div class="empty-state">Belum ada data CV.</div>';
+                return;
+            }
+
+            items.forEach((item, index) => {
+                container.innerHTML += `
+                <div class="cv-item position-relative">
+                    <button class="btn-delete" style="top:50%; transform:translateY(-50%); right:15px; box-shadow:none; background:#fee;" onclick="deleteData('cv', ${index})"><i class="fas fa-trash-alt"></i></button>
+                    <div class="pe-5">
+                        <h5 class="fw-bold mb-1 text-dark">${item.title}</h5>
+                        <p class="mb-0 text-secondary">${item.desc}</p>
+                        ${item.url ? `<a href="${item.url}" target="_blank" class="badge bg-primary mt-2 text-decoration-none"><i class="fas fa-paperclip me-1"></i> Lampiran</a>` : ''}
+                    </div>
+                </div>`;
+            });
+        }
+
+        // --- INTERACTION LOGIC ---
+
+        const addModal = new bootstrap.Modal(document.getElementById('addModal'));
+
+        function openModal(type) {
+            document.getElementById('dataType').value = type;
+            document.getElementById('inputTitle').value = '';
+            document.getElementById('inputDesc').value = '';
+            document.getElementById('inputUrl').value = '';
+            
+            // Dynamic Title & Config
+            const config = {
+                'project': { title: 'Tambah Projek Baru', type: 'image' },
+                'achievement': { title: 'Tambah Prestasi', type: 'image' },
+                'certificate': { title: 'Tambah Sertifikat', type: 'image' },
+                'cv': { title: 'Tambah Item CV', type: 'none' },
+                'gallery': { title: 'Tambah Dokumentasi', type: 'image' }
+            };
+
+            document.getElementById('modalTitle').innerText = config[type].title;
+            document.getElementById('inputType').value = config[type].type;
+            
+            toggleMediaInput();
+            addModal.show();
+        }
+
+        function toggleMediaInput() {
+            const type = document.getElementById('inputType').value;
+            const urlInput = document.getElementById('inputUrl');
+            const urlHelp = document.getElementById('urlHelp');
+
+            if (type === 'none') {
+                urlInput.disabled = true;
+                urlInput.style.backgroundColor = '#e9ecef';
+                urlInput.placeholder = "Tidak perlu link";
+            } else {
+                urlInput.disabled = false;
+                urlInput.style.backgroundColor = '#fff';
+                urlInput.placeholder = type === 'image' ? 'Contoh: https://site.com/foto.jpg' : 'Contoh: https://site.com/video.mp4';
+                urlHelp.innerText = type === 'image' ? 'Masukkan URL gambar langsung.' : 'Masukkan URL video langsung.';
+            }
+        }
+
+        function saveData() {
+            const type = document.getElementById('dataType').value;
+            const title = document.getElementById('inputTitle').value;
+            const desc = document.getElementById('inputDesc').value;
+            const mediaType = document.getElementById('inputType').value;
+            const url = document.getElementById('inputUrl').value;
+
+            if(!title) { 
+                alert("Judul wajib diisi!"); 
+                document.getElementById('inputTitle').focus();
+                return; 
+            }
+
+            const store = getStore();
+            const newItem = {
+                id: Date.now(),
+                title: title,
+                desc: desc,
+                type: mediaType,
+                url: (mediaType !== 'none') ? url : null
+            };
+
+            // Mapping type to storage key
+            let key = type; 
+            if(type === 'project') key = 'projects';
+            if(type === 'achievement') key = 'achievements';
+            if(type === 'certificate') key = 'certificates'; 
+            // cv -> cv, gallery -> gallery
+
+            store[key].push(newItem);
+            setStore(store);
+            addModal.hide();
+        }
+
+        function deleteData(category, index) {
+            if(confirm('Hapus data ini secara permanen?')) {
+                const store = getStore();
+                let key = category;
+                if(category === 'project') key = 'projects';
+                if(category === 'achievement') key = 'achievements';
+                if(category === 'certificate') key = 'certificates';
+
+                store[key].splice(index, 1);
+                setStore(store);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            
+            // Entry Animation
+            anime({
+                targets: '.anime-fade-up',
+                translateY: [30, 0],
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeOutExpo'
+            });
+        });
+
+    </script>
+</body>
+</html>
