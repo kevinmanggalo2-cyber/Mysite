@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>uang - Portofolio Profesional</title>
+    <title>Kevin - Portofolio Profesional</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -211,7 +211,7 @@
             <div class="mb-4">
                  <img src="https://ui-avatars.com/api/?name=Mysite+User&background=5B23FF&color=fff&size=128" class="rounded-circle shadow-lg border border-4 border-white" alt="Profile">
             </div>
-            <h1 class="display-4 fw-bold mb-3">Halo, Saya Kreator Mysite</h1>
+            <h1 class="display-4 fw-bold mb-3">Halo, Saya Kevin</h1>
             <p class="lead mb-4 w-75 mx-auto opacity-75">Selamat datang di portofolio digital saya. Di sini saya menyimpan karya, prestasi, sertifikasi, dan perjalanan karir saya.</p>
             <div class="d-flex justify-content-center gap-3">
                 <a href="#projects" class="btn btn-light btn-lg text-primary fw-bold px-4">Lihat Portfolio</a>
@@ -339,24 +339,190 @@
     <script>
         // --- DATA MANAGEMENT (LOCALSTORAGE) ---
         
-        const initialData = {
-            projects: [
-                { id: 1, title: "Aplikasi E-Commerce", desc: "Platform jual beli online responsif.", type: 'image', url: "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?w=600&auto=format&fit=crop" }
-            ],
-            achievements: [
-                { id: 1, title: "Finalis Hackathon Nasional", desc: "Top 10 kategori Inovasi Digital.", type: 'image', url: "https://images.unsplash.com/photo-1533227297464-60f9a8fd0e7d?w=600&auto=format&fit=crop" }
-            ],
-            certificates: [
-                { id: 1, title: "Sertifikat Web Developer", desc: "Diterbitkan oleh BNSP (2023).", type: 'image', url: "https://images.unsplash.com/photo-1589330694653-4a8b243e3d48?w=600&auto=format&fit=crop" }
-            ],
-            cv: [
-                { id: 1, title: "Pendidikan: S1 Informatika", desc: "Universitas Teknologi Digital (2020 - 2024)", type: 'none' },
-                { id: 2, title: "Skill: Frontend Dev", desc: "HTML5, CSS3, JavaScript ES6, Bootstrap 5", type: 'none' }
-            ],
-            gallery: [
-                { id: 1, title: "Kegiatan Workshop", desc: "Peserta workshop UI/UX Design.", type: 'image', url: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&auto=format&fit=crop" }
-            ]
-        };
+       const initialData = {
+    projects: [
+        {
+            id: 1,
+            title: "Iklan Produk Gipastel",
+            desc: "Tugas projek mata kuliah Digital Marketing.",
+            type: "video",
+            url: "assets/p1.mp4"
+        },
+
+         {
+            id: 2,
+            title: "Kegiatan PKM-PI USH",
+            desc: "Pelaksanaan kegiatan PKM bersama Komunitas Rajuters Solo.",
+            type: "video",
+            url: "assets/p2.mp4"
+        }
+    ],
+    achievements: [
+        {
+            id: 1,
+            title: "Finalis Hackathon Nasional",
+            desc: "Top 10 kategori Inovasi Digital.",
+            type: "image",
+            url: "assets/p4.png"
+        }
+    ],
+    certificates: [
+        {
+            id: 1,
+            title: "Sertifikat Partisipasi",
+            desc: "Participant of International Pitching Competition.",
+            type: "image",
+            url: "assets/s1.png"
+        },
+
+        {
+            id: 2,
+            title: "Sertifikat Partisipasi",
+            desc: "Webinar Edukasi Keuangan Bersama OJK Jawa Barat dengan Tema 'Langkah Cerdas Mengelola Keuangan'.",
+            type: "image",
+            url: "assets/s2.png"
+        },
+
+        {
+            id: 3,
+            title: "Sertifikat Peserta",
+            desc: "Kegiatan Kuliah Umum bertajuk Business Talk dengan Tema 'Membangun Bisnis yang Adaptif dan Inovatif Untuk Bisnis yang berkelanjutan'.",
+            type: "image",
+            url: "assets/s3.png"
+        },
+
+        {
+            id: 4,
+            title: "Sertifikat Apresiasi",
+            desc: "Sebagai Panitia Dalam Acara 'Market Day: Show & Grow Vol.1'.",
+            type: "image",
+            url: "assets/s4.png"
+        },
+
+        {
+            id: 5,
+            title: "Sertifikat Penghargaan",
+            desc: "Sebagai GPA Mahasiswa Dalam Kejuaraan Nasional Bulutangkis Sebelas Maret Cup 2024 #4.",
+            type: "image",
+            url: "assets/s5.png"
+        },
+
+        {
+            id: 6,
+            title: "Sertifikat Partisipasi",
+            desc: "Peserta Dalam Acara 'Webinar #2 Bukan Kabur, Tapi Kontribusi: Kuliah ke Tiongkok Demi Indonesia'.",
+            type: "image",
+            url: "assets/s6.png"
+        },
+
+        {
+            id: 7,
+            title: "Sertifikat Panitia",
+            desc: "Panitia Pada Kegiatan PKKMB Universitas Sugeng Hartono 2024.",
+            type: "image",
+            url: "assets/s7.png"
+        },
+
+        {
+            id: 8,
+            title: "Sertifikat Partisipasi",
+            desc: "Sebagai Peserta Dalam Kegiatan Workshop Implementasi Akun Belajar.id Untuk Siswa.",
+            type: "image",
+            url: "assets/s8.png"
+        },
+
+        {
+            id: 9,
+            title: "Sertifikat Partisipasi",
+            desc: "Berpartisipasi Pada Acara 'The 4rd On-line Workshop on Sustaineble Development Goals (SDGs)'.",
+            type: "image",
+            url: "assets/s9.png"
+        },
+
+        {
+            id: 10,
+            title: "Sertifikat Partisipasi",
+            desc: "Peserta Dalam Kegiatan Education Festival Fakultas Keguruan dan Ilmu Pengetahuan Universitas Sebelas Maret.",
+            type: "image",
+            url: "assets/s10.png"
+        },
+
+        {
+            id: 11,
+            title: "Sertifikat Partisipasi",
+            desc: "Peserta Dalam Acara Seminar Politik 'Mengenal Sistem Politik: Dasar-Dasar Untuk Generasi Muda'.",
+            type: "image",
+            url: "assets/s11.png"
+        },
+
+        {
+            id: 12,
+            title: "Sertifikat Panitia",
+            desc: "Sebagai Panitia Pada Kegiatan Pelatihan Himpunan Mahasiswa Bisnis Digital 'Smart Proposal: Kolaborasi Kreativitas Siswa & Kecerdasan AI'.",
+            type: "image",
+            url: "assets/s12.png"
+        },
+
+        {
+            id: 13,
+            title: "Sertifikat Panitia",
+            desc: "Sebagai Panitia Pada Kegiatan PKKMB Universitas Sugeng Hartono 2025.",
+            type: "image",
+            url: "assets/s13.png"
+        },
+
+        {
+            id: 14,
+            title: "Sertifikat Panitia",
+            desc: "Sebagai Panitia Pada Kegiatan Podcast HIMA Bisnis Digital 'Next Gen Creative'.",
+            type: "image",
+            url: "assets/s14.png"
+        },
+
+        {
+            id: 15,
+            title: "Sertifikat Panitia",
+            desc: "Sebagai Panitia Pada Kegiatan Sosialisasi yang Bertemakan 'Melek Politik Cerdas Memilih: Membudayakan Pertisipasi Politik di Kalangan Mahasiswa'.",
+            type: "image",
+            url: "assets/s15.png"
+        },
+
+        {
+            id: 16,
+            title: "Sertifikat Partisipasi",
+            desc: "Berpastisipasi Pada Kegiatan 'Get Over Your Stuck: Public Speaking Education Without Looking the BOARD'.",
+            type: "image",
+            url: "assets/s16.png"
+        },
+
+         {
+            id: 17,
+            title: "Sertifikat Penghargaan",
+            desc: "Juare 3 Kategori Lomba Business Case Rangkaian Kegiatan DIGIFEST Vol.2 dengan Tema 'Digitalization Together, Encouraging Local Business Innovation'.",
+            type: "image",
+            url: "assets/s17.png"
+        },
+    ],
+     cv: [
+        {
+            id: 1,
+            title: "Kevin Dwi Kumara Siri Manggalo",
+            desc: "Saya adalah seorang Mahasiswa Program Studi Strata 1 Bisnis Digital di Universitas Sugeng Hartono.",
+            type: "image",
+            url: "assets/c1.png"
+        }
+    ],
+    gallery: [
+        {
+            id: 1,
+            title: "Kegiatan Workshop",
+            desc: "Peserta workshop UI/UX Design.",
+            type: "image",
+            url: "assets/img/workshop.jpg"
+        }
+    ]
+};
+        
 
         function getStore() {
             const data = localStorage.getItem('mysite_v2_data');
